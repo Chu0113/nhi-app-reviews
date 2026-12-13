@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健保快易通使用者評論</title>
+<meta name="description" content="整理 App Store 與 Google Play 上「全民健保行動快易通｜健康存摺」近三年的使用者評論。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='8' fill='%234E7462'/%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hdw">
+    <a class="brand" href="#top" data-go="top">
+      <svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#4E7462"/><path d="M13 7v12M7 13h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>健保快易通使用者評論</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#top" data-go="top" data-sec="top">首頁</a>
+      <a href="#overview" data-go="overview" data-sec="overview">總覽</a>
+      <a href="#analysis" data-go="analysis" data-sec="analysis">評論分析</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-view">
+  <section id="top" class="wrap hero">
+    <div class="hero-text">
+      <h1>健保快易通<br>使用者評論</h1>
+      <p>「全民健保行動快易通｜健康存摺」是衛生福利部中央健康保險署推出的官方 App，整合健康紀錄查詢、家人資料管理、保費繳納與虛擬健保卡等服務。本網站整理 App Store 與 Google Play 近三年的使用者評論，呈現民眾在使用上遇到的問題。</p>
+      <div class="facts glass">
+        <div><b>2,233</b><span>則有效評論</span></div>
+        <div><b>2</b><span>個平臺</span></div>
+        <div><b>3</b><span>年資料</span></div>
+      </div>
+    </div>
+    <div class="feat" id="feat"></div>
+  </section>
+
+  <section id="overview" class="sec">
+    <div class="wrap">
+      <h2>總覽</h2>
+      <div class="ov" id="ov"></div>
+    </div>
+  </section>
+
+  <section id="analysis" class="sec">
+    <div class="wrap">
+      <div class="ah">
+        <h2>評論分析</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="an-body"></div>
+    </div>
+  </section>
+</main>
+
+<main id="list-view" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <a class="back" href="#analysis" id="back">‹ 返回評論分析</a>
+      <div class="ah">
+        <h2>全部評論</h2>
+        <span class="count" id="list-count"></span>
+        <div class="filters">
+          <label class="dd sel">
+            <span class="l">排序</span>
+            <select id="sort">
+              <option value="new">日期（新到舊）</option>
+              <option value="old">日期（舊到新）</option>
+              <option value="low">評分（低到高）</option>
+              <option value="high">評分（高到低）</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="chips" id="list-chips"></div>
+      <div class="glass list-box">
+        <table class="tbl" id="tbl"></table>
+        <div class="pgn" id="pgn"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft-bar">
+  <div class="wrap">製作：Chu-Chu, Lai<br>資料來源：App Store、Google Play 使用者評論（2023/12/14–2026/12/13，共 2,300 則，有效 2,233 則）</div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="mh"><h2 id="modal-title">分類說明</h2><button class="x" data-close aria-label="關閉">✕</button></div>
+    <p class="mi">每則評論先歸入一種問題類型，再判斷涉及的功能。</p>
+    <div class="mg" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
