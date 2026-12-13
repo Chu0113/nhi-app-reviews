@@ -90,14 +90,14 @@
     var lead = NATS.slice().sort(function (a, b) { return (ns.c[b] || 0) - (ns.c[a] || 0); })[0];
     var top = ns.n ? (ns.c[lead] || 0) / ns.n * 100 : 0;
     var fs = Math.round(size / 5.5), ls = Math.max(11, Math.round(size / 8.5));
-    return '<svg class="donut" width="' + size + '" height="' + size + '" role="img" aria-label="' + lead + '占 ' + Math.round(top) + '%"><defs><mask id="' + m + '"><circle class="sweep" cx="' + h + '" cy="' + h + '" r="' + r + '" fill="none" stroke="#fff" stroke-width="' + (w + 4) + '" stroke-dasharray="' + C + ' ' + C + '" stroke-dashoffset="' + (REDUCE ? 0 : C) + '" transform="rotate(-90 ' + h + ' ' + h + ')"/></mask></defs><g mask="url(#' + m + ')">' + o + '</g>' +
+    return '<svg class="donut" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="' + lead + '占 ' + Math.round(top) + '%"><defs><mask id="' + m + '"><circle class="sweep" cx="' + h + '" cy="' + h + '" r="' + r + '" fill="none" stroke="#fff" stroke-width="' + (w + 4) + '" stroke-dasharray="' + C + ' ' + C + '" stroke-dashoffset="' + (REDUCE ? 0 : C) + '" transform="rotate(-90 ' + h + ' ' + h + ')"/></mask></defs><g mask="url(#' + m + ')">' + o + '</g>' +
       '<text class="dn" data-to="' + top + '" x="50%" y="' + (h - ls * 0.45) + '" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-weight="600" font-size="' + fs + '" fill="#24302A">' + (REDUCE ? Math.round(top) : 0) + '%</text>' +
       '<text x="50%" y="' + (h + fs * 0.62) + '" text-anchor="middle" dominant-baseline="central" font-size="' + ls + '" fill="' + NC[lead] + '" font-weight="700">' + lead + '</text></svg>';
   }
   function legend(arr, cols) {
     var ns = natShare(arr);
     return '<div class="lg" style="grid-template-columns:' + Array(cols + 1).join('auto auto ') + '">' + NATS.map(function (k) {
-      return '<span data-tip="' + NL[k] + '：' + fmt(ns.c[k] || 0) + ' 則"><i style="background:' + NC[k] + '"></i>' + NL[k] + '</span><b>' + (ns.n ? pct((ns.c[k] || 0) / ns.n) : '0.0%') + '</b>';
+      return '<span data-tip="' + NL[k] + '：' + fmt(ns.c[k] || 0) + ' 則"><i style="background:' + NC[k] + '"></i><em>' + NL[k].replace(/（.*）/, '<wbr><small>$&</small>') + '</em></span><b>' + (ns.n ? pct((ns.c[k] || 0) / ns.n) : '0.0%') + '</b>';
     }).join('') + '</div>';
   }
   // 播放：長條長出來、甜甜圈繞一圈、中央百分比跑動
