@@ -126,7 +126,7 @@
 
   // ---------- 首頁、總覽（固定內容） ----------
   $('#feat').innerHTML = FEAT.map(function (f) {
-    return '<div class="glass lift"><div class="ic">' + icon(f[2], 28, '#4E7462') + '</div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>';
+    return '<div class="glass lift"><div class="ic">' + icon(f[2], 28, '#4E7462') + '</div><b>' + f[0] + '</b><span>' + keep2(f[1]) + '</span></div>';
   }).join('');
   function years(arr, color) {
     var c = [0, 0, 0]; arr.forEach(function (r) { c[r.y]++; });
@@ -247,6 +247,8 @@
     return a.slice(0, n);
   }
   function natTag(n) { return '<span class="nt" style="color:' + NC[n] + '"><i style="background:' + NC[n] + '"></i>' + n + '</span>'; }
+  // 定義文字最後兩個字綁在一起，避免最後一行只剩一個字（不依賴瀏覽器支援）
+  function keep2(t) { return t.length > 3 ? t.slice(0, -2) + '<span class="nw2">' + t.slice(-2) + '</span>' : t; }
   function card(r, i) {
     return '<article class="rv lift fade" style="animation-delay:' + (i * 70) + 'ms"><div class="meta">' + stars(r.s, 13, 1) + '<span>' + r.p + '</span><span class="n">' + esc(r.date) + '</span></div>' +
       (r.t ? '<div class="rt">' + esc(r.t) + '</div>' : '') + '<div class="rb">' + esc(r.c) + '</div><button type="button" class="more" hidden>展開全文</button>' +
@@ -280,7 +282,7 @@
       L = singleRows(b, 'type', TYPES, st.type, true, true, col, animL);
       Rr = singleRows(ks, 'func', FUNCS, null, false, false, light ? lite(col) : col, true);
     }
-    var def = st.type ? '<div class="defbox"><b>' + st.type + '</b><span>' + TD[st.type] + '</span></div>' : '';
+    var def = st.type ? '<div class="defbox"><b>' + st.type + '</b><span>' + keep2(TD[st.type]) + '</span></div>' : '';
     h += '<div class="panel"><div class="glass lift"><div class="ph"><b>問題類型</b><button type="button" class="info" data-act="modal" aria-label="分類說明">i</button>' + lg + '</div>' + L + '</div>' +
       '<div class="glass lift"><div class="ph"><b>涉及功能</b>' + lg + '</div>' + def + Rr + '</div></div>';
     h += '<div class="rvh"><h2>使用者怎麼說</h2>' + '<span class="pop-wrap"><button type="button" class="info" data-act="datenote" aria-label="日期說明" aria-expanded="false">i</button><span class="pop" role="note" hidden>App Store 較早的評論僅顯示<span class=\"nw\">「1年前」</span><span class=\"nw\">「2年前」</span>，<br>未提供確切日期。</span></span>' + '<button type="button" class="btn" data-act="shuffle" style="margin-left:auto"><svg class="ri" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>換一批</button></div>' +
@@ -335,8 +337,8 @@
 
   // ---------- 分類說明 ----------
   $('#modal-body').innerHTML =
-    '<div><h3>問題類型</h3>' + Object.keys(TD).map(function (k) { return '<div class="it"><b>' + k + '</b><span>' + TD[k] + '</span></div>'; }).join('') + '</div>' +
-    '<div><h3>涉及功能</h3>' + FD.map(function (f) { return '<div class="it"><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>';
+    '<div><h3>問題類型</h3>' + Object.keys(TD).map(function (k) { return '<div class="it"><b>' + k + '</b><span>' + keep2(TD[k]) + '</span></div>'; }).join('') + '</div>' +
+    '<div><h3>涉及功能</h3>' + FD.map(function (f) { return '<div class="it"><b>' + f[0] + '</b><span>' + keep2(f[1]) + '</span></div>'; }).join('') + '</div>';
   var lastFocus = null;
   function openModal() { lastFocus = document.activeElement; $('#modal').hidden = false; $('#modal .x').focus(); }
   function closeModal() { $('#modal').hidden = true; if (lastFocus) lastFocus.focus(); }

@@ -310,3 +310,4 @@ h2:before{content:"";width:6px;height:26px;border-radius:3px;background:var(--p)
 .dd.sel{padding-right:12px}
 .dd.sel select{padding-right:20px}
 .dd.sel:after{right:14px}
+.mg .it span.nw2,.defbox span.nw2,.nw2{white-space:nowrap!important;text-wrap:nowrap!important}
