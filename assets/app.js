@@ -283,7 +283,7 @@
     var def = st.type ? '<div class="defbox"><b>' + st.type + '</b><span>' + TD[st.type] + '</span></div>' : '';
     h += '<div class="panel"><div class="glass lift"><div class="ph"><b>問題類型</b><button type="button" class="info" data-act="modal" aria-label="分類說明">i</button>' + lg + '</div>' + L + '</div>' +
       '<div class="glass lift"><div class="ph"><b>涉及功能</b>' + lg + '</div>' + def + Rr + '</div></div>';
-    h += '<div class="rvh"><h2>使用者怎麼說</h2><button type="button" class="btn" data-act="shuffle" style="margin-left:auto">換一批</button></div>' +
+    h += '<div class="rvh"><h2>使用者怎麼說</h2>' + '<span class="pop-wrap"><button type="button" class="info" data-act="datenote" aria-label="日期說明" aria-expanded="false">i</button><span class="pop" role="note" hidden>App Store 較早的評論僅顯示<span class=\"nw\">「1年前」</span><span class=\"nw\">「2年前」</span>，<br>未提供確切日期。</span></span>' + '<button type="button" class="btn" data-act="shuffle" style="margin-left:auto"><svg class="ri" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>換一批</button></div>' +
       '<div class="revs" id="revs">' + pick(ks, 3, st.seed).map(card).join('') + '</div>' +
       '<div class="cta"><a class="btn p" href="#reviews">查看全部評論（' + fmt(ks.length) + ' 則）</a></div>';
     body.innerHTML = h;
@@ -372,6 +372,7 @@
 
   // ---------- 事件 ----------
   document.addEventListener('click', function (e) {
+    if (!e.target.closest('.pop-wrap')) Array.prototype.forEach.call(document.querySelectorAll('.pop'), function (p) { if (!p.hidden) { p.hidden = true; p.previousElementSibling.setAttribute('aria-expanded', 'false'); } });
     var t = e.target;
     var go = t.closest('[data-go]');
     if (go) {
@@ -409,6 +410,11 @@
       var a = act.dataset.act;
       if (a === 'reset') { st.plat = 'all'; st.years = []; st.nats = []; st.type = null; openDD = null; renderAnalysis(); }
       if (a === 'modal') openModal();
+      if (a === 'datenote') {
+        var pp = act.parentNode.querySelector('.pop'), hd = act.closest('.ah,.rvh');
+        pp.style.setProperty('--ax', (act.getBoundingClientRect().left - hd.getBoundingClientRect().left + 5) + 'px');
+        pp.hidden = !pp.hidden; act.setAttribute('aria-expanded', String(!pp.hidden));
+      }
       if (a === 'shuffle') { st.seed++; renderAnalysis('cards'); }
       return;
     }

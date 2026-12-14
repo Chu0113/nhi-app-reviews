@@ -246,6 +246,12 @@ h2:before{content:"";width:6px;height:26px;border-radius:3px;background:var(--p)
   .tbl td:nth-child(4),.tbl td:nth-child(5){background:rgba(255,255,255,.8);border-radius:999px;padding:1px 10px;margin:4px 6px 0 0}
   .tbl td.txt{display:block;width:100%;padding:8px 0 0;font-size:14.5px;color:var(--ink)}
   .tbl td.mob-hide{display:none}
+  .tbl tr{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
+  .tbl tr:after{content:"";flex-basis:100%;order:1}
+  .tbl td{white-space:nowrap}
+  .tbl td:nth-child(n+4){order:2}
+  .tbl td.txt{order:3;white-space:pre-line}
+
   /* 總覽：評論數與星等並排、甜甜圈與圖例並排 */
   .pfr{display:grid;grid-template-columns:1fr auto;gap:24px;max-width:340px}
   .pfr .big{font-size:34px}
@@ -264,7 +270,7 @@ h2:before{content:"";width:6px;height:26px;border-radius:3px;background:var(--p)
   .kpi .stars svg{width:13px;height:13px;margin-right:1px!important}
   .kpi .donut{width:84px;height:84px}
   /* 篩選器：三個並排一行 */
-  .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .dd>button{width:100%;height:auto;min-height:48px;padding:6px 10px;flex-wrap:wrap;gap:0 4px;align-content:center;position:relative;padding-right:24px}
   .dd>button .l{width:100%;font-size:11.5px;line-height:1.3}
   .dd>button .v{font-size:13.5px;line-height:1.35}
@@ -273,3 +279,34 @@ h2:before{content:"";width:6px;height:26px;border-radius:3px;background:var(--p)
   .menu{min-width:150px}
   .reset{grid-column:1/-1;justify-self:end;padding:0 2px}
 }
+
+/* 日期說明小框 */
+.pop-wrap{position:relative;display:inline-flex;align-self:center;margin-left:-6px}
+.rvh .pop-wrap{margin-left:12px}
+.pop{position:absolute;top:32px;left:-12px;width:max-content;max-width:calc(100vw - 44px);background:#fff;color:var(--ink);font-size:13.5px;line-height:1.65;padding:12px 16px;border-radius:12px;box-shadow:0 12px 32px rgba(20,40,30,.16);z-index:20;text-align:left;font-weight:400;font-family:inherit}
+.pop .nw{white-space:nowrap}
+.pop:before{content:"";position:absolute;top:-6px;left:18px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.btn .ri{flex:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.btn:hover .ri{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.btn:hover .ri{transform:none}}
+/* 最後一行不要只剩一個字 */
+.mg .it span,.defbox span,.modal-box p{text-wrap:pretty}
+.dd.sel select{padding-right:26px}
+@media (max-width:640px){
+  .ah,.rvh{position:relative}
+  .pop-wrap{position:static}
+  .pop{left:0;top:auto;margin-top:46px;font-size:13px;padding:11px 14px}
+  h2{font-size:28px}
+  .rvh .pop-wrap{margin-left:8px}
+  .rvh .btn{white-space:nowrap;padding:0 12px;gap:6px;flex:none}
+  .rvh h2{white-space:nowrap}
+  .pop:before{left:var(--ax,150px)}
+}
+/* 排序選單：聚焦外框改套在整個膠囊上，左側留出空間 */
+.dd.sel{gap:10px}
+.dd.sel select{padding-left:4px}
+.dd.sel select:focus{outline:none}
+.dd.sel:focus-within{box-shadow:inset 0 0 0 1.5px var(--p)}
+.dd.sel{padding-right:12px}
+.dd.sel select{padding-right:20px}
+.dd.sel:after{right:14px}
