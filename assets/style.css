@@ -239,18 +239,6 @@ h2:before{content:"";width:6px;height:26px;border-radius:3px;background:var(--p)
   .g4{grid-template-columns:76px 1fr 46px 50px;gap:8px}.g3{grid-template-columns:76px 1fr 44px;gap:8px}.hint{visibility:hidden}.row{font-size:13.5px}
   .panel>.glass{padding:22px 18px 16px}
   .kpi .lg{grid-template-columns:auto auto!important}
-  .tbl thead{display:none}
-  .tbl,.tbl tbody,.tbl tr{display:block;width:100%}
-  .tbl tr{padding:14px 18px;border-bottom:1px solid var(--line)}
-  .tbl td{display:inline-block;border:0;padding:0 10px 2px 0;vertical-align:middle;font-size:13.5px;color:var(--sub)}
-  .tbl td:nth-child(4),.tbl td:nth-child(5){background:rgba(255,255,255,.8);border-radius:999px;padding:1px 10px;margin:4px 6px 0 0}
-  .tbl td.txt{display:block;width:100%;padding:8px 0 0;font-size:14.5px;color:var(--ink)}
-  .tbl td.mob-hide{display:none}
-  .tbl tr{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
-  .tbl tr:after{content:"";flex-basis:100%;order:1}
-  .tbl td{white-space:nowrap}
-  .tbl td:nth-child(n+4){order:2}
-  .tbl td.txt{order:3;white-space:pre-line}
 
   /* 總覽：評論數與星等並排、甜甜圈與圖例並排 */
   .pfr{display:grid;grid-template-columns:1fr auto;gap:24px;max-width:340px}
@@ -311,3 +299,18 @@ h2:before{content:"";width:6px;height:26px;border-radius:3px;background:var(--p)
 .dd.sel select{padding-right:20px}
 .dd.sel:after{right:14px}
 .mg .it span.nw2,.defbox span.nw2,.nw2{white-space:nowrap!important;text-wrap:nowrap!important}
+/* 評論列表：窄螢幕與手機橫放改為卡片式 */
+@media (max-width:960px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr{display:block;width:100%}
+  .tbl tr{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .tbl td{display:inline-block;border:0;padding:0 10px 2px 0;vertical-align:middle;font-size:13.5px;color:var(--sub)}
+  .tbl td:nth-child(4),.tbl td:nth-child(5){background:rgba(255,255,255,.8);border-radius:999px;padding:1px 10px;margin:4px 6px 0 0}
+  .tbl td.txt{display:block;width:100%;padding:8px 0 0;font-size:14.5px;color:var(--ink)}
+  .tbl td.mob-hide{display:none}
+  .tbl tr{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
+  .tbl tr:after{content:"";flex-basis:100%;order:1}
+  .tbl td{white-space:nowrap}
+  .tbl td:nth-child(n+4){order:2}
+  .tbl td.txt{order:3;white-space:pre-line}
+}
