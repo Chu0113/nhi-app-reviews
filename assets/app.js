@@ -10,7 +10,7 @@
   var NL = { '抱怨': '抱怨', '稱讚': '稱讚', '建議': '建議', '混合': '混合（抱怨＋稱讚）' };
   var NC = { '抱怨': '#D98880', '稱讚': '#97B97C', '建議': '#8C9DD6', '混合': '#D4CBC0' };
   var PC = { iOS: '#6A93CC', Android: '#DB8EA8', all: '#7FA592' };
-  var PLATS = [['all', '全部'], ['iOS', 'iOS'], ['Android', 'Android'], ['cmp', '兩平臺比較']];
+  var PLATS = [['all', '全部'], ['Android', 'Android'], ['iOS', 'iOS'], ['cmp', '兩平臺比較']];
   var TD = {
     '登入與認證': '註冊、登入與身分驗證，包括密碼、生物辨識，以及門號是否為本人、是否需要讀卡機等認證規定',
     '故障與卡頓': '登入後的程式運作，例如閃退、當機、讀取速度、錯誤訊息，以及安裝與更新',
@@ -136,7 +136,7 @@
     }).join('') + '</div>';
   }
   function renderOverview() {
-  $('#ov').innerHTML = [['iOS', 'App Store'], ['Android', 'Google Play']].map(function (pp) {
+  $('#ov').innerHTML = [['Android', 'Google Play'], ['iOS', 'App Store']].map(function (pp) {
     var s = R.filter(function (r) { return r.p === pp[0]; }), a = avg(s);
     return '<div class="glass lift"><div class="pfh"><span class="pi" style="background:' + PC[pp[0]] + '">' + PHONE + '</span><b>' + pp[0] + '</b><span>' + pp[1] + '</span></div><div class="pfb">' +
       '<div class="pfr"><div><div class="k">評論數</div><div class="big n">' + fmt(s.length) + '</div></div><div><div class="k">平均星等</div><div style="display:flex;align-items:center;gap:12px"><span class="big n">' + a.toFixed(1) + '</span>' + stars(a, 20, 3) + '</div></div></div>' +
@@ -198,7 +198,7 @@
   // ---------- 圖表 ----------
   // anim=true：長條從 0 長出來；false：直接顯示（只換選取狀態時用）
   function bw(w, anim) { return anim && !REDUCE ? 'width:0" data-w="' + w + '%' : 'width:' + w + '%'; }
-  var LEGS = '<span class="legs"><span><i style="background:var(--ios)"></i>iOS</span><span><i style="background:var(--and)"></i>Android</span></span>';
+  var LEGS = '<span class="legs"><span><i style="background:var(--and)"></i>Android</span><span><i style="background:var(--ios)"></i>iOS</span></span>';
   function sortKeys(arr, key, keys) { var c = countBy(arr, key); return keys.slice().sort(function (a, b) { return (c[b] || 0) - (c[a] || 0) || keys.indexOf(a) - keys.indexOf(b); }); }
   function dualRows(arr, key, keys, sel, clickable, anim, light) {
     keys = sortKeys(arr, key, keys);
@@ -210,14 +210,14 @@
       keys.forEach(function (k) { sh[p][k] = by[p].length ? (cnt[p][k] || 0) / by[p].length : 0; mx = Math.max(mx, sh[p][k]); });
     });
     mx = mx || 1;
-    var c1 = light ? lite(PC.iOS) : PC.iOS, c2 = light ? lite(PC.Android) : PC.Android;
-    var h = '<div class="th g4"><span></span><span class="hint">占該平臺評論比例</span><span class="tr">iOS</span><span class="tr">Android</span></div>';
+    var c1 = light ? lite(PC.Android) : PC.Android, c2 = light ? lite(PC.iOS) : PC.iOS;
+    var h = '<div class="th g4"><span></span><span class="hint">占該平臺評論比例</span><span class="tr">Android</span><span class="tr">iOS</span></div>';
     keys.forEach(function (k) {
-      var a = sh.iOS[k], b = sh.Android[k];
+      var a = sh.Android[k], b = sh.iOS[k];
       var cls = 'row g4' + (clickable ? ' click' : '') + (sel === k ? ' sel' : (sel ? ' dim' : ''));
       h += '<div class="' + cls + '"' + (clickable ? ' data-type="' + k + '" role="button" tabindex="0" aria-pressed="' + (sel === k) + '"' : '') + '><span class="lab">' + k + '</span><div class="dual">' +
-        '<i style="background:' + c1 + ';' + bw(a / mx * 100, anim) + '" data-tip="' + k + '｜iOS ' + fmt(cnt.iOS[k] || 0) + ' 則（' + pct(a) + '）"></i>' +
-        '<i style="background:' + c2 + ';' + bw(b / mx * 100, anim) + '" data-tip="' + k + '｜Android ' + fmt(cnt.Android[k] || 0) + ' 則（' + pct(b) + '）"></i></div>' +
+        '<i style="background:' + c1 + ';' + bw(a / mx * 100, anim) + '" data-tip="' + k + '｜Android ' + fmt(cnt.Android[k] || 0) + ' 則（' + pct(a) + '）"></i>' +
+        '<i style="background:' + c2 + ';' + bw(b / mx * 100, anim) + '" data-tip="' + k + '｜iOS ' + fmt(cnt.iOS[k] || 0) + ' 則（' + pct(b) + '）"></i></div>' +
         '<span class="tr n">' + pct(a) + '</span><span class="tr n mu">' + pct(b) + '</span></div>';
     });
     return h;
