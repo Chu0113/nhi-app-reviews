@@ -5,7 +5,7 @@
   var R = window.REVIEWS.map(function (a) {
     return { id: a[0], p: a[1] ? 'Android' : 'iOS', date: a[2], sd: a[3], y: a[4], s: a[5], t: a[6], c: a[7], type: a[8], func: a[9], nat: a[10] };
   });
-  var YEARS = ['近1年', '1–2年前', '2–3年前'];
+  var YEARS = ['2024 年', '2025 年', '2026 年'];
   var NATS = ['抱怨', '稱讚', '建議', '混合'];
   var NL = { '抱怨': '抱怨', '稱讚': '稱讚', '建議': '建議', '混合': '混合（抱怨＋稱讚）' };
   var NC = { '抱怨': '#D98880', '稱讚': '#97B97C', '建議': '#8C9DD6', '混合': '#D4CBC0' };
@@ -285,7 +285,7 @@
     var def = st.type ? '<div class="defbox"><b>' + st.type + '</b><span>' + keep2(TD[st.type]) + '</span></div>' : '';
     h += '<div class="panel"><div class="glass lift"><div class="ph"><b>問題類型</b><button type="button" class="info" data-act="modal" aria-label="分類說明">i</button>' + lg + '</div>' + L + '</div>' +
       '<div class="glass lift"><div class="ph"><b>涉及功能</b>' + lg + '</div>' + def + Rr + '</div></div>';
-    h += '<div class="rvh"><h2>使用者怎麼說</h2>' + '<span class="pop-wrap"><button type="button" class="info" data-act="datenote" aria-label="日期說明" aria-expanded="false">i</button><span class="pop" role="note" hidden>App Store 較早的評論僅顯示<span class=\"nw\">「1年前」</span><span class=\"nw\">「2年前」</span>，<br>未提供確切日期。</span></span>' + '<button type="button" class="btn" data-act="shuffle" style="margin-left:auto"><svg class="ri" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>換一批</button></div>' +
+    h += '<div class="rvh"><h2>使用者怎麼說</h2>' + '<span class="pop-wrap"><button type="button" class="info" data-act="datenote" aria-label="日期說明" aria-expanded="false">i</button><span class="pop" role="note" hidden>App Store 一年以上的評論未提供確切日期，<br>僅標示年份。</span></span>' + '<button type="button" class="btn" data-act="shuffle" style="margin-left:auto"><svg class="ri" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>換一批</button></div>' +
       '<div class="revs" id="revs">' + pick(ks, 3, st.seed).map(card).join('') + '</div>' +
       '<div class="cta"><a class="btn p" href="#reviews">查看全部評論（' + fmt(ks.length) + ' 則）</a></div>';
     body.innerHTML = h;
@@ -312,7 +312,7 @@
     var ks = current().slice();
     var cmp = {
       'new': function (x, y) { return y.sd.localeCompare(x.sd) || x.id.localeCompare(y.id); },
-      'old': function (x, y) { return x.sd.localeCompare(y.sd) || x.id.localeCompare(y.id); },
+      'old': function (x, y) { return x.sd.localeCompare(y.sd) || y.id.localeCompare(x.id); },
       'low': function (x, y) { return x.s - y.s || y.sd.localeCompare(x.sd); },
       'high': function (x, y) { return y.s - x.s || y.sd.localeCompare(x.sd); }
     }[st.sort];
